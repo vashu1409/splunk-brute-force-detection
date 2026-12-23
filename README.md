@@ -17,10 +17,6 @@ Collect Windows Security logs in a SIEM, detect repeated failed logons, raise an
 
 
 
-```
-Windows PC  -->  Universal Forwarder  -->  Port 9997  -->  Splunk Enterprise
-(log source)                                               (Docker, Ubuntu 20.04, VirtualBox)
-```
 
 ## ⚙️ Setup
 Base setup follows [this video tutorial](https://youtu.be/IOipp69ialo). I used Ubuntu Desktop instead of Ubuntu Server.
@@ -34,7 +30,7 @@ docker run -d --name splunk --restart unless-stopped \
 ```
 > `splunk.env` holds the license acceptance and admin password. It is not included in this repository.
 
-IMAGE 01
+
 <img width="1233" height="223" alt="01-splunk-container-healthy" src="https://github.com/user-attachments/assets/3a5bb0f8-aa87-4775-95cb-06e0f8f85473" />
 
 
@@ -53,7 +49,7 @@ index = windows
 disabled = 0
 ```
 
-IMAGE 02
+
 <img width="700" height="240" alt="02-forwarder-running" src="https://github.com/user-attachments/assets/3de4acfb-4f5b-4b21-be46-b079c001a52c" />
 
 
@@ -66,7 +62,7 @@ auditpol /set /subcategory:"Logon" /success:enable /failure:enable
 
 **5. Confirm logs are arriving**
 
-IMAGE 03
+
 <img width="2526" height="1436" alt="03-windows-logs-in-splunk" src="https://github.com/user-attachments/assets/fb385cdd-ba37-40a8-89e1-5b04c0fc9d17" />
 
 
@@ -75,7 +71,7 @@ IMAGE 03
 ## 💥 Attack Simulation
 On my own PC, I created a temporary account (`labuser`), entered wrong passwords with `runas`, then the correct one.
 
-IMAGE 04
+
 <img width="2263" height="1138" alt="04-failed-then-successful-logons" src="https://github.com/user-attachments/assets/1f19a6d0-6c6b-4364-8fa6-aa38242ad99a" />
 
 
@@ -102,13 +98,13 @@ index=windows source="WinEventLog:Security" (EventCode=4625 OR EventCode=4624)
 | Throttle | By `account`, 10 minutes |
 | Action | Add to Triggered Alerts (High) |
 
-IMAGE 05
+
 <img width="984" height="1312" alt="05-alert-settings" src="https://github.com/user-attachments/assets/e1f60fb4-c5f9-4044-a64b-35cf8a12df9d" />
 
-IMAGE 06
+
 <img width="1104" height="429" alt="06-alert-trigger-history" src="https://github.com/user-attachments/assets/224c6e26-dae4-4e9e-a7be-c618e19cd5c6" />
 
-IMAGE 07
+
 <img width="1108" height="520" alt="07-alert-result" src="https://github.com/user-attachments/assets/1a624846-9ec7-4bb5-9368-5038499d757e" />
 
 
